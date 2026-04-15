@@ -2,7 +2,7 @@
 //  ExpenseTrackerApp.swift
 //  ExpenseTracker
 //
-//  Created by Nurbol on 14.04.2026.
+//  Created by Nurbol on 30.03.2026.
 //
 
 import SwiftUI
@@ -10,23 +10,13 @@ import SwiftData
 
 @main
 struct ExpenseTrackerApp: App {
-    var sharedModelContainer: ModelContainer = {
-        let schema = Schema([
-            Item.self,
-        ])
-        let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
-
-        do {
-            return try ModelContainer(for: schema, configurations: [modelConfiguration])
-        } catch {
-            fatalError("Could not create ModelContainer: \(error)")
-        }
-    }()
+    @StateObject private var theme = ThemeManager.shared
 
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .preferredColorScheme(theme.appColorScheme.colorScheme)
         }
-        .modelContainer(sharedModelContainer)
+        .modelContainer(for: [Category.self, Expense.self])
     }
 }
